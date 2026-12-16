@@ -2,11 +2,11 @@ from PIL import Image,ImageDraw
 import math
 
 canva_size=(500,500)
-canva_colour=(255,255,255)
+canva_colour=(0,0,0)
 image=Image.new("RGB",canva_size,canva_colour)
 draw=ImageDraw.Draw(image)
 
-color=(0,0,0)
+color=(255,255,255)
 
 line_segmenets=1200
 def spiral():
