@@ -1,7 +1,31 @@
-from fasthtml.common import *
 
+from fasthtml.common import *
+from PIL import Image,ImageDraw
+import math
+import random
+
+
+canva_width=Input(type='range',
+                  min=50,
+                  max=2000,
+                  value=500,
+                  step=10,
+                  name='canva_width',
+                  hx_post='/update_canva_width',
+                  hx_trigger='input',
+                  )
+current_canva_w=750
+
+
+#lets start by defining the app and the router
 app,rt=fast_app(live=True)
 
+@rt('/update_canva_width')
+def post(canva_width):
+    global current_canva_w
+    current_canva_w=canva_width
+    
+    
 
 #sidebar so i have tried my best mimick my old sidebar  but i saw that it looks trash so i am adding something new 
 def main_sidebar(current_page):
@@ -15,13 +39,20 @@ def main_sidebar(current_page):
         Label(A('Art',href='/art_page',
               style={'color':'#e20202' if 'art_page'==current_page else '#62A9F8',
                      'text-decoration':'none'})),
+
+    
+        Label(A('Settings',href='/settings',
+                      style={'color':'#e20202' if 'settings'==current_page else '#62A9F8',
+                             'text-decoration':'none'})),
         style={
             'width': '200px',
             'min-height': '100vh',
             'padding': '20px',
             'color': '#ffffff',
             'background-color': "#3a3a65"})
-        
+
+
+#then there is the art sidebar that allows the user to choose the art they are intrested in        
 def art_sidebar(current_page):
 
     return Div(
@@ -43,8 +74,10 @@ def art_sidebar(current_page):
         
         
         Label(A('Blue_Engima',href='/blue_enigma',
-                style={'color':'#e20202' if 'blue_engima'==current_page else '#62A9F8',
+                style={'color':'#e20202' if 'blue_enigma'==current_page else '#62A9F8',
                        'text-decoration':'none'})),
+
+        
         style={'width': '200px',
                 'min-height': '100vh',
                 'padding': '20px',
@@ -55,19 +88,70 @@ def art_sidebar(current_page):
 
 @rt('/spiral')
 def get_spiral_page():
+    m_page=Div(
+        H1('Spiral'),
 
-    return 
+        style={'flex': '1',
+               'padding': '20px'}
+    )
+    
+    return Div(
+        main_sidebar('art_page'),
+        m_page,
+        art_sidebar('spiral'),
+        style={'display':'flex',
+               'min-height':'100vh'}
+        
+        )
+
 @rt('/void')
 def get_void_page():
-    pass
+    m_page=Div(
+        H1('Void'),
+        style={'flex':'1',
+               'padding':'20px'}
+    )
+    return Div(
+        main_sidebar('art_page'),
+        m_page,
+        art_sidebar('void'),
+        style={'display':'flex',
+               'min-height':'100vh'})
+
 
 @rt('/starburst')
 def get_starburst_page():
-    pass
+    m_page=Div(
+        H1('Starburst'),
+        style={'flex':'1',
+               'padding':'20px'}
+    )
+    return Div(
+        main_sidebar('art_page'),
+        m_page,
+        art_sidebar('starburst'),
+        
+        style={'display':'flex',
+               'min-height':'100vh'}
+    )
+
+#blue enigma is a  pattern the most random one i practically dont even know how to decribe it 
 
 @rt('/blue_enigma')
 def get_blue_enigma():
-    pass
+    m_page=Div(
+        H1('Blue_Enigma'),
+        style={'flex':'1',
+               'padding':'20px'}
+    )
+    return Div(
+        main_sidebar('art_page'),
+        m_page,
+        art_sidebar('blue_enigma'),
+        
+        style={'display':'flex',
+               'min-height':'100vh'}
+    )
 
 
 
@@ -85,15 +169,27 @@ def get_home_page():
         style={
             'display': 'flex'})
 
+@rt('/settings')
+def get_settings_page():
+    return Div(
+        main_sidebar('settings'),
+        H1('Settings'),
+        style={'display':'flex',
+               'min-height':'100vh'}
+    )
 
 @rt('/art_page')
 def get_art_page():
   
     return Div(main_sidebar('art_page'),
-               H1('Art Of Math'),
+               
+               Div(H1('Art Of Math'),
+                   style={'flex': '1',
+                          'padding': '20px'}),
+               
                art_sidebar('art_page'),
-               style={'display':'flex',
-                      'width':'100%',
+                
+                style={'display':'flex',
                       'min-height':'100vh'}
                )
 
