@@ -12,18 +12,25 @@ canva_width=Input(type='range',
                   step=10,
                   name='canva_width',
                   hx_post='/update_canva_width',
-                  hx_trigger='input',
+                  hx_trigger='change',
+                  hx_include='this'
                   )
-current_canva_w=750
+current_canva_w=500
 
 
 #lets start by defining the app and the router
 app,rt=fast_app(live=True)
 
 @rt('/update_canva_width')
-def post(canva_width):
+async def post(request):
     global current_canva_w
-    current_canva_w=canva_width
+    data=await request.form()
+
+    current_canva_w=int(data['canva_width'])
+
+    print(f'Updated: {current_canva_w}')
+    print(f'Current: {current_canva_w}')
+
     
     
 
@@ -159,8 +166,6 @@ def get_blue_enigma():
 
 def get_home_page():
     
-
-    
     
     return  Div(
         main_sidebar('home_page'),
@@ -171,9 +176,15 @@ def get_home_page():
 
 @rt('/settings')
 def get_settings_page():
+    m_page=Div(
+        H1('Settings'),
+        canva_width,
+        
+        P(f'Current Width:{current_canva_w}'))
+    
     return Div(
         main_sidebar('settings'),
-        H1('Settings'),
+        m_page,
         style={'display':'flex',
                'min-height':'100vh'}
     )
