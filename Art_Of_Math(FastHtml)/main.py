@@ -4,35 +4,27 @@ from PIL import Image,ImageDraw
 import math
 import random
 
+# but we also need to convert the images we generate directly usable in brower 
+from io import BytesIO
+import base64
 
-canva_width=Input(type='range',
-                  min=50,
-                  max=2000,
-                  value=500,
-                  step=10,
-                  name='canva_width',
-                  hx_post='/update_canva_width',
-                  hx_trigger='change',
-                  hx_include='this'
-                  )
-current_canva_w=500
+#this part controls the size of canva
+#canva can only be a square
 
+
+#this part of code controls canvas color
 
 #lets start by defining the app and the router
 app,rt=fast_app(live=True)
 
-@rt('/update_canva_width')
-async def post(request):
-    global current_canva_w
-    data=await request.form()
 
-    current_canva_w=int(data['canva_width'])
+image = Image.new("RGB", (180,180),(255,255,255))#
+draw=ImageDraw.Draw(image)
 
-    print(f'Updated: {current_canva_w}')
-    print(f'Current: {current_canva_w}')
 
     
-    
+canva_size=900
+center=canva_size/2
 
 #sidebar so i have tried my best mimick my old sidebar  but i saw that it looks trash so i am adding something new 
 def main_sidebar(current_page):
@@ -56,7 +48,8 @@ def main_sidebar(current_page):
             'min-height': '100vh',
             'padding': '20px',
             'color': '#ffffff',
-            'background-color': "#3a3a65"})
+            'background-color': "#3a3a65",
+            })
 
 
 #then there is the art sidebar that allows the user to choose the art they are intrested in        
@@ -92,15 +85,126 @@ def art_sidebar(current_page):
                 'background-color': "#3a3a65"})
         
 
+def spiral(line_segm,radius_diffrence,angle_diffrence,color):
+    canva_size=700
+    image=Image.new('RGB',(canva_size,canva_size),"#232020")
 
+    global draw
+    global center
+
+    # this is line suggests that the line should start from center since we are using a square both value are same
+    
+
+    for particle in range(1,line_segm+1):
+        
+        angle=particle*angle_diffrence
+        radius=particle*radius_diffrence
+
+        x=center+math.cos(angle)*radius
+        y=center-math.sin(angle)*radius
+
+        new_radius=(particle+1)*radius_diffrence
+        new_angle=(particle+1)*angle_diffrence
+
+        next_x=center+math.cos(new_angle)*new_radius
+        next_y=center-math.sin(new_angle)*new_radius
+
+        draw.line((x,y,next_x,next_y),
+                  fill=color,
+                  width=3)
+    buffer=BytesIO()
+    image.save(buffer,format='PNG')
+    image_data=base64.b64encode(buffer.getvalue()).decode
+
+    return image_data
+
+@rt('/update_spiral')#
+async def update_spiral(request):
+    data=await request.form()
+
+    line_segm=int(data['line_segm'])
+    radius_diffrence=int(data['radius_diffrence'])
+    angle_diffrence=int(data['angle_diffrence'])
+    color=int(data['spiral_color'])
+
+    image=spiral_preview(line_segm,radius_diffrence,angle_diffrence,color)
+    return image
+def spiral_preview(line_segm,angle_diffrence,radius_diffrence,color):
+    image_data=spiral(line_segm,angle_diffrence,radius_diffrence,color)
+    return Img(
+        src=f"data:image/png;base64,{image_data}",
+        style={
+            "width": "500px",
+            "max-width": "100%",
+            "height": "auto",
+            "border": "1px solid #555"
+        }       
+    )
 @rt('/spiral')
 def get_spiral_page():
-    m_page=Div(
-        H1('Spiral'),
+    m_page=Div(H1('Spiral'),
+               Form(
+                   Div(
+                       Label('Line segments'),
+                       
+                       Input(type='number',
+                             name='line_segm',
+                             max=2000,
+                             min=100,
+                             value=1200,
+                             )
+                    ),
+                    Div(
+                        P('Angle diffrence'),
 
-        style={'flex': '1',
-               'padding': '20px'}
-    )
+                        Input(type='number',
+                              name='angle_diffrence',
+                              max=5,
+                              min=0,
+                              step=0.01,
+                              value=0.5
+
+                             )      
+                    ),
+                    Div(
+                        P('Radius_diffrence'),
+
+                        Input(type='number',
+                              name='radius_diffrence',
+                              max=8,
+                              min=0,
+                              step=0.01,
+                              value=0.1)
+                    ),
+                    Div(
+                        P('Line Color'),
+                        Input(type='color',
+                              name='spiral_color',
+                              value="#99E0FAAD")
+
+                    ),
+                    hx_post='/update_spiral',
+                    hx_confirm='change',
+                    hx_target='#preview',
+                    hx_swap='InnerHtml'
+                   ),
+                   Div(
+                       H1('Spiral'),
+                       spiral(
+                           1200,
+                           0.1,
+                           0.2,
+                           "#855151"
+                       ),id='preview'
+
+                   ),
+                   style={
+                       'padding':'20px',
+                       'background-color':'#000000',
+                       'min-height':'100vh',
+                       'color':'#ffffff'
+                   }
+                )
     
     return Div(
         main_sidebar('art_page'),
@@ -178,9 +282,11 @@ def get_home_page():
 def get_settings_page():
     m_page=Div(
         H1('Settings'),
-        canva_width,
-        
-        P(f'Current Width:{current_canva_w}'))
+        Div(
+            H3("Canva's Size"),
+            canva_size),
+            Img(src=f'data:image/png;base64'),
+        )
     
     return Div(
         main_sidebar('settings'),
