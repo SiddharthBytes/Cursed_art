@@ -12,7 +12,7 @@ import base64
 
 
 #lets start by defining the app and the router
-app,rt=fast_app(live=True)
+app,rt=fast_app()
 
 
 
@@ -104,7 +104,7 @@ def create_spiral(line_segm,angle_diffrence,radius_diffrence,color):
         #previusly we were adding lines to update particles position but this time defining that past particle are
         #equal to new particle and +1 addtion in for loops allow us to make a more reasonable approach 
     buffer=BytesIO()
-    image.save(buffer,'PNG')
+    image.save(buffer,format='PNG')
     image_data=base64.b64encode(buffer.getvalue()).decode()
 
     return image_data
@@ -114,7 +114,7 @@ def spiral_view(line_segm,angle_diffrence,radius_diffrence,color):
         line_segm,angle_diffrence,radius_diffrence,color
     )
     return Img(
-        src=f"data:image/png;base64{image_data}",
+        src=f"data:image/png;base64,{image_data}",
         style={
             'width':'500px',
             'max-width':'100%',
@@ -131,7 +131,7 @@ async def update_spiral(request):
     line_segm=int(data['line_segm'])
     angle_diffrence=float(data['angle_diffrence'])
     radius_diffrence=float(data['radius_diffrence'])
-    color=data['color']
+    color=data['spiral_color']
 
     image=spiral_view(line_segm,angle_diffrence,radius_diffrence,color)
 
@@ -182,28 +182,27 @@ def get_spiral_page():
     
              ),
                     hx_post='/update_spiral',
-                    hx_confirm='change',
+                    hx_trigger='change',
                     hx_target='#view',
                     hx_swap='innerHTML'
                     ),
+        Div(
+            H1('Spiral'),
             Div(
-                H1('Spiral'),
-                Div(
-                    spiral_view(
-                               1200,
-                               0.1,
-                               0.2,
-                               "#855151"
-                           ),id='view')
-    
-                       ),
-                       style={
-                           'padding':'20px',
-                           'background-color':'#000000',
-                           'min-height':'100vh',
-                           'color':'#ffffff'
-                       }
-                    )
+            spiral_view(
+                1000,
+                0.1,
+                0.15,
+                "#f1f5ee"
+            ),id='view')
+        ),
+    style={
+        'padding':'20px',
+        'background-color':'#000000',
+        'min-height':'100vh',
+        'color':'#ffffff'
+    }
+)
         
     return Div(
         main_sidebar('art_page'),
