@@ -5,26 +5,16 @@ import math
 import random
 
 # but we also need to convert the images we generate directly usable in brower 
+#we can do that using these library
 from io import BytesIO
 import base64
 
-#this part controls the size of canva
-#canva can only be a square
 
-
-#this part of code controls canvas color
 
 #lets start by defining the app and the router
 app,rt=fast_app(live=True)
 
 
-image = Image.new("RGB", (180,180),(255,255,255))#
-draw=ImageDraw.Draw(image)
-
-
-    
-canva_size=900
-center=canva_size/2
 
 #sidebar so i have tried my best mimick my old sidebar  but i saw that it looks trash so i am adding something new 
 def main_sidebar(current_page):
@@ -85,127 +75,136 @@ def art_sidebar(current_page):
                 'background-color': "#3a3a65"})
         
 
-def spiral(line_segm,radius_diffrence,angle_diffrence,color):
-    canva_size=700
-    image=Image.new('RGB',(canva_size,canva_size),"#232020")
-
-    global draw
-    global center
-
-    # this is line suggests that the line should start from center since we are using a square both value are same
+def create_spiral(line_segm,angle_diffrence,radius_diffrence,color):
+    canvas_size=700
+    #so canva size is 700px and i am allowing the canva's size to be only square
     
+    image=Image.new('RGB',(canvas_size,canvas_size),'#000000')
+    draw=ImageDraw.Draw(image)
 
-    for particle in range(1,line_segm+1):
+    center=canvas_size/2#this is center of both x and y since x=y(sqaure)
+
+    past_x=center
+    past_y=center# this means that spiral is starting from center of out canvas
+
+    for pt in range(1,line_segm+1):
         
-        angle=particle*angle_diffrence
-        radius=particle*radius_diffrence
+        angle=pt*angle_diffrence#so the angle is = the particle's angle that means it will give a spiral in a spiral you may see that tthe diffrenece between lines are same 
+        radius=pt*radius_diffrence
 
         x=center+math.cos(angle)*radius
         y=center-math.sin(angle)*radius
 
-        new_radius=(particle+1)*radius_diffrence
-        new_angle=(particle+1)*angle_diffrence
-
-        next_x=center+math.cos(new_angle)*new_radius
-        next_y=center-math.sin(new_angle)*new_radius
-
-        draw.line((x,y,next_x,next_y),
+        draw.line((past_x,past_y,x,y),
                   fill=color,
                   width=3)
+        past_x=x
+        past_y=y
+        #so this new logic is better than the previous one it allows us to fit the same code in less line 
+        #previusly we were adding lines to update particles position but this time defining that past particle are
+        #equal to new particle and +1 addtion in for loops allow us to make a more reasonable approach 
     buffer=BytesIO()
-    image.save(buffer,format='PNG')
-    image_data=base64.b64encode(buffer.getvalue()).decode
+    image.save(buffer,'PNG')
+    image_data=base64.b64encode(buffer.getvalue()).decode()
 
     return image_data
+#displaying spiral
+def spiral_view(line_segm,angle_diffrence,radius_diffrence,color):
+    image_data=create_spiral(
+        line_segm,angle_diffrence,radius_diffrence,color
+    )
+    return Img(
+        src=f"data:image/png;base64{image_data}",
+        style={
+            'width':'500px',
+            'max-width':'100%',
+            'height':'auto',
+            'border':'1px solid #555'#actually i dont know what 555 means i just write it because i saw it in docs
+        }
+    )
+#since our inputs are being returned as fasthtml elements we need to convert them to something our Pillow accepts
 
-@rt('/update_spiral')#
+@rt('/update_spiral')
 async def update_spiral(request):
     data=await request.form()
 
     line_segm=int(data['line_segm'])
-    radius_diffrence=int(data['radius_diffrence'])
-    angle_diffrence=int(data['angle_diffrence'])
-    color=int(data['spiral_color'])
+    angle_diffrence=float(data['angle_diffrence'])
+    radius_diffrence=float(data['radius_diffrence'])
+    color=data['color']
 
-    image=spiral_preview(line_segm,radius_diffrence,angle_diffrence,color)
+    image=spiral_view(line_segm,angle_diffrence,radius_diffrence,color)
+
     return image
-def spiral_preview(line_segm,angle_diffrence,radius_diffrence,color):
-    image_data=spiral(line_segm,angle_diffrence,radius_diffrence,color)
-    return Img(
-        src=f"data:image/png;base64,{image_data}",
-        style={
-            "width": "500px",
-            "max-width": "100%",
-            "height": "auto",
-            "border": "1px solid #555"
-        }       
-    )
+
 @rt('/spiral')
 def get_spiral_page():
-    m_page=Div(H1('Spiral'),
-               Form(
-                   Div(
-                       Label('Line segments'),
-                       
-                       Input(type='number',
-                             name='line_segm',
-                             max=2000,
-                             min=100,
-                             value=1200,
-                             )
-                    ),
-                    Div(
-                        P('Angle diffrence'),
-
-                        Input(type='number',
-                              name='angle_diffrence',
-                              max=5,
-                              min=0,
-                              step=0.01,
-                              value=0.5
-
-                             )      
-                    ),
-                    Div(
-                        P('Radius_diffrence'),
-
-                        Input(type='number',
-                              name='radius_diffrence',
-                              max=8,
-                              min=0,
-                              step=0.01,
-                              value=0.1)
-                    ),
-                    Div(
-                        P('Line Color'),
-                        Input(type='color',
-                              name='spiral_color',
-                              value="#99E0FAAD")
-
-                    ),
+    m_page=Div(
+        H1('Spiral'),
+        Form(
+            Div(
+                Label('Line segments'),
+                
+                Input(type='number',
+                      name='line_segm',
+                      max=2000,
+                      min=100,
+                      value=1200,)
+                      ),
+                      
+            Div(
+                P('Angle diffrence'),
+                Input(
+                    type='number',
+                    name='angle_diffrence',
+                    max=5,
+                    min=0,
+                    step=0.01,
+                    value=0.5)
+            ),
+            Div(
+                P('Radius_diffrence'),
+    
+                Input(
+                    type='number',
+                    name='radius_diffrence',
+                    max=8,
+                    min=0,
+                    step=0.01,
+                    value=0.1)
+             ),
+            Div(
+                P('Line Color'),
+                Input(
+                    type='color',
+                    name='spiral_color',
+                    value="#99E0FA")
+    
+             ),
                     hx_post='/update_spiral',
                     hx_confirm='change',
-                    hx_target='#preview',
-                    hx_swap='InnerHtml'
-                   ),
-                   Div(
-                       H1('Spiral'),
-                       spiral(
-                           1200,
-                           0.1,
-                           0.2,
-                           "#855151"
-                       ),id='preview'
-
-                   ),
-                   style={
-                       'padding':'20px',
-                       'background-color':'#000000',
-                       'min-height':'100vh',
-                       'color':'#ffffff'
-                   }
-                )
+                    hx_target='#view',
+                    hx_swap='innerHTML'
+                    ),
+            Div(
+                H1('Spiral'),
+                Div(
+                    spiral_view(
+                               1200,
+                               0.1,
+                               0.2,
+                               "#855151"
+                           ),id='view')
     
+                       ),
+                       style={
+                           'padding':'20px',
+                           'background-color':'#000000',
+                           'min-height':'100vh',
+                           'color':'#ffffff'
+                       }
+                    )
+        
     return Div(
         main_sidebar('art_page'),
         m_page,
@@ -282,11 +281,7 @@ def get_home_page():
 def get_settings_page():
     m_page=Div(
         H1('Settings'),
-        Div(
-            H3("Canva's Size"),
-            canva_size),
-            Img(src=f'data:image/png;base64'),
-        )
+    )
     
     return Div(
         main_sidebar('settings'),
