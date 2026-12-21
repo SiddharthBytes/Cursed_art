@@ -200,7 +200,9 @@ def get_spiral_page():
         'padding':'20px',
         'background-color':'#000000',
         'min-height':'100vh',
-        'color':'#ffffff'
+        'color':'#ffffff',
+        'flex':'1',
+        'paddinng':'20px'
     }
 )
         
@@ -213,13 +215,139 @@ def get_spiral_page():
         
         )
 
+def create_void(line_segm,angle_diffrence,radius_diffrence,color):
+    #copypasted from spiral
+    #void is pattern that i accidently discover when i alter the value of radius and angle 
+    
+    canvas_size=700
+        #so canva size is 700px and i am allowing the canva's size to be only square
+        
+    image=Image.new('RGB',(canvas_size,canvas_size),'#000000')
+    draw=ImageDraw.Draw(image)
+    
+    center=canvas_size/2#this is center of both x and y since x=y(sqaure)
+    
+    for pt in range(line_segm):
+        radius=pt*radius_diffrence
+        angle=pt*angle_diffrence
+
+        x=center+math.cos(angle)*radius
+        y=center-math.sin(angle)*radius
+
+        new_radius=(pt+1)*angle_diffrence
+        new_angle=(pt+1)*radius_diffrence
+
+        next_x=center+math.cos(new_angle)*new_radius
+        next_y=center-math.sin(new_angle)*new_radius
+
+        draw.line((x,y,next_x,next_y),
+                  fill=color,
+                  width=3)
+    buffer=BytesIO()
+    image.save(buffer,format='PNG')
+    image_data=base64.b64encode(buffer.getvalue()).decode()
+
+    return image_data
+
+@rt('/update_void')
+async def update_void(request):
+    data=await request.form()
+
+    line_segm=int(data['void_line_segm'])
+    angle_diffrence=float(data['void_angle_diffrence'])
+    radius_diffrence=float(data['void_radius_diffrence'])
+    color=data['void_color']
+    
+    image=void_view(line_segm,angle_diffrence,radius_diffrence,color)
+    
+    return image
+
+def void_view(line_segm,angle_diffrence,radius_diffrence,color):
+    image_data=create_void(line_segm,angle_diffrence,radius_diffrence,color)
+
+    return Img(
+        src=f'data:image/png;base64,{image_data}',
+        style={
+            'width':'500px',
+            'max-width':'100%',
+            'height':'auto',
+            'border':'1px solid #555'#so here i reaseched something and found out that 555 is a color of border
+
+        }
+    )
+
+
+
+
 @rt('/void')
 def get_void_page():
+
     m_page=Div(
-        H1('Void'),
-        style={'flex':'1',
-               'padding':'20px'}
-    )
+        H1('Spiral'),
+        Form(
+            Div(
+                Label('Line segments'),
+                
+                Input(type='number',
+                      name='void_line_segm',
+                      max=2000,
+                      min=100,
+                      value=1200,)
+                      ),
+                      
+            Div(
+                P('Angle diffrence'),
+                Input(
+                    type='number',
+                    name='void_angle_diffrence',
+                    max=5,
+                    min=0,
+                    step=0.01,
+                    value=0.5)
+            ),
+            Div(
+                P('Radius_diffrence'),
+    
+                Input(
+                    type='number',
+                    name='void_radius_diffrence',
+                    max=8,
+                    min=0,
+                    step=0.01,
+                    value=0.1)
+             ),
+            Div(
+                P('Line Color'),
+                Input(
+                    type='color',
+                    name='void_color',
+                    value="#99E0FA")
+    
+             ),
+                    hx_post='/update_void',
+                    hx_trigger='change',
+                    hx_target='#view2',
+                    hx_swap='innerHTML'
+                    ),
+        Div(
+            H1('Spiral'),
+            Div(
+            void_view(
+                1000,
+                0.1,
+                0.15,
+                "#f1f5ee"
+            ),id='view2')
+        ),
+    style={
+        'padding':'20px',
+        'background-color':'#000000',
+        'min-height':'100vh',
+        'color':'#ffffff',
+        'flex':'1',
+        'paddinng':'20px'
+    }
+)
     return Div(
         main_sidebar('art_page'),
         m_page,
