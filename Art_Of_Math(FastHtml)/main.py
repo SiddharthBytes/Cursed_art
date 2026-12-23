@@ -480,13 +480,133 @@ def get_starburst_page():
 
 #blue enigma is a  pattern the most random one i practically dont even know how to decribe it 
 
+def create_blue_enigma(step,sin_frequency,cos_frequency,sin_bending,cos_bending):
+    #honestly it was the hardest to create and it feels like not worth of my time i could have done better
+    
+    canvas_size=700
+    image=Image.new("RGB",(canvas_size,canvas_size),'#000000')
+    draw=ImageDraw.Draw(image)
+
+    center=canvas_size/2
+
+    for p in range(200):
+        #i am not this control to user because it can broke under certain cicumstances
+
+        x=random.uniform(0,canvas_size)
+        y=random.uniform(0,canvas_size)
+
+
+        distance_x=x-center
+        distance_y=y-center
+
+        angle=math.atan2(distance_x,distance_y)+math.pi/2
+
+        angle+=math.cos(angle*cos_frequency)*cos_bending
+        angle+=math.sin(angle*sin_frequency)*sin_bending
+
+        next_x=x+math.cos(angle)*step
+        next_y=y+math.sin(angle)*step
+
+        draw.line((x,y,next_x,next_y),fill='#FFFFFF',width=1)##50D2FF
+
+    buffer=BytesIO()
+    image.save(buffer,format='PNG')
+
+    image_data=base64.b64encode(buffer.getvalue()).decode()
+
+    return image_data
+
+@rt('/update_blue_enigma')
+async def update_blue_enigma(request):
+    data= await request.form()
+    step=int(data['blue_steps'])
+    sin_frequency=float(data['sin_freq'])
+    cos_frequency=float(data['cos_freq'])
+    sin_bending=float(data['sin_bend'])
+    cos_bending=float(data['cos_bend'])
+
+    return blue_enigma_view(step=step,
+                            sin_frequency=sin_frequency,
+                            cos_frequency=cos_frequency,
+                            sin_bending=sin_bending,
+                            cos_bending=cos_bending)
+
+
+
+    
 @rt('/blue_enigma')
 def get_blue_enigma():
     m_page=Div(
-        H1('Blue_Enigma'),
-        style={'flex':'1',
-               'padding':'20px'}
-    )
+        Form(
+        Div(
+            Label('Number of Step'),
+            Input(type='number',
+                  name='blue_steps',
+                  max=8000,
+                  min=10,
+                  value=15,
+                  step=5)
+        ),
+        Div(
+            Label('Sin frequency'),
+            Input(type='range',
+                  name='sin_freq',
+                  min=0.001,
+                  max=10,
+                  step=0.001,
+                  value=0.15)
+
+        ),
+        Div(
+            Label('Cosine frequency'),
+            Input(type='range',
+                  name='cos_freq',
+                  min=0.001,
+                  max=10,
+                  step=0.001,
+                  value=0.15)
+        ),
+        Div(
+            Label('Bending point of Sin'),
+            Input(type='range',
+                  name='sin_bend',
+                  min=0.001,
+                  max=5,
+                  step=0.0005,
+                  value=0.03)
+        ),
+        Div(
+            Label('Bending point of cosine'),
+            Input(type='range',
+                  name='cos_bend',
+                  min=0.001,
+                  max=5,
+                  step=0.0005,
+                  value=0.03)
+        ),
+        hx_post='/update_blue_enigma',
+        hx_trigger='change',
+        hx_swap='innerHTML',
+        hx_target='#view4'
+
+    ),
+    Div(H3('Blue Enigma'),
+        Div(blue_enigma_view(step=1000,
+                             sin_frequency=0.023,
+                             cos_frequency=0.092,
+                             sin_bending=0.1,
+                             cos_bending=0.098
+                             ),id='view4'
+        )
+        
+        ),
+        
+            style={'padding':'20px',
+                'background-color':"#2D9CBD",
+                'min-height':"100vh",
+                'color':'#ffffff',
+                'flex':'1',
+                'padding':'20px'})
     return Div(
         main_sidebar('art_page'),
         m_page,
@@ -496,7 +616,17 @@ def get_blue_enigma():
                'min-height':'100vh'}
     )
 
+def blue_enigma_view(step,sin_frequency,cos_frequency,sin_bending,cos_bending):
+    image_data=create_blue_enigma(step,sin_frequency,cos_frequency,sin_bending,cos_bending)
 
+    return Img(
+        src=f'data:image/png;base64,{image_data}',
+        style={
+             'width':'500px',
+             'max-width':'100%',
+             'height':'auto',
+             'border':'1px solid #555'}
+    )
 
 @rt('/')
 
