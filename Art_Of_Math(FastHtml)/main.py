@@ -148,7 +148,7 @@ def get_spiral_page():
                 Input(type='number',
                       name='line_segm',
                       max=2000,
-                      min=100,
+                      min=1,
                       value=1200,)
                       ),
                       
@@ -354,15 +354,121 @@ def get_void_page():
         art_sidebar('void'),
         style={'display':'flex',
                'min-height':'100vh'})
+#this propostion of code is copy pasted from anove  the spiral code
+"""honesty is the best poicy"""
+
+def create_starburst(rays,color,length):
+    #rays is number of rays
+    #color is ray color
+    #length is rays length
+
+    canvas_size=700
+        #so canva size is 700px and i am allowing the canva's size to be only square
+
+    image=Image.new('RGB',(canvas_size,canvas_size),'#000000')
+    draw=ImageDraw.Draw(image)
+    
+    center=canvas_size/2
+#this is probaly the easiest pattern i have created 
+
+    for pt in range(rays):
+        angle=pt*(2*math.pi/rays)
+
+        x=center+math.cos(angle)*length
+        y=center+math.sin(angle)*length
+
+        draw.line((center,center,x,y),
+                  fill=color,
+                  width=1)
+    
+    buffer=BytesIO()
+    image.save(buffer,format='PNG')
+
+    image_data=base64.b64encode(buffer.getvalue()).decode()
+
+    return image_data
+
+@rt('/update_starburst')
+async def update_starburst(request):
+    data= await request.form()
+
+    rays=int(data['star_rays'])
+    color=data['star_color']
+    length=int(data['ray_length'])
+
+    image=starburst_view(rays,color,length)
+    return image
+
+def starburst_view(rays,color,length):
+    image_data=create_starburst(rays,color,length)
+
+    return Img(
+        src=f'data:image/png;base64,{image_data}',
+        style={
+             'width':'500px',
+             'max-width':'100%',
+             'height':'auto',
+             'border':'1px solid #555'}
+    )
+        
 
 
 @rt('/starburst')
 def get_starburst_page():
     m_page=Div(
-        H1('Starburst'),
-        style={'flex':'1',
-               'padding':'20px'}
+        Form(
+            Div(
+                Label('Number of rays'),
+                Input(type='number',
+                      name='star_rays',
+                      max=3000,
+                      min=1,
+                      value=100,)
+                      ),
+            Div(
+                Label('Length of rays'),
+                Input(type='number',
+                      name='ray_length',
+                      max=2000,
+                      min=10,
+                      value=1200,)
+                      ),
+            Div(
+                Label('color of rays'),
+
+                Input(
+                    type='color',
+                    name='star_color',
+                    value='#5DA752')),
+                
+            hx_post='/update_starburst',
+            hx_trigger='change',
+            hx_swap='innerHTML',
+            hx_target='#view3'
+
+
+            ),
+
+            Div(
+                H1('Starburst'),
+                Div(
+                    starburst_view(
+                        color='#5DA752',
+                        length=1200,
+                        rays=100
+
+                    ),id='view3'
+                )
+            ),
+            style={'padding':'20px',
+                'background-color':"#2D9CBD",
+                'min-height':"100vh",
+                'color':'#ffffff',
+                'flex':'1',
+                'padding':'20px'}             
     )
+    
+    
     return Div(
         main_sidebar('art_page'),
         m_page,
