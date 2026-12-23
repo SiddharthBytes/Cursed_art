@@ -30,7 +30,7 @@ def main_sidebar(current_page):
                      'text-decoration':'none'})),
 
     
-        Label(A('Settings',href='/settings',
+        Label(A('About',href='/settings',
                       style={'color':'#e20202' if 'settings'==current_page else '#62A9F8',
                              'text-decoration':'none'})),
         style={
@@ -149,7 +149,8 @@ def get_spiral_page():
                       name='line_segm',
                       max=2000,
                       min=1,
-                      value=1200,)
+                      value=1200,
+                      style={'background-color':'#E15953'})
                       ),
                       
             Div(
@@ -160,7 +161,8 @@ def get_spiral_page():
                     max=5,
                     min=0,
                     step=0.01,
-                    value=0.5)
+                    value=0.5,
+                    style={'background-color':'#E15953'})
             ),
             Div(
                 P('Radius_diffrence'),
@@ -171,14 +173,16 @@ def get_spiral_page():
                     max=8,
                     min=0,
                     step=0.01,
-                    value=0.1)
+                    value=0.1,
+                    style={'background-color':'#E15953'})
              ),
             Div(
                 P('Line Color'),
                 Input(
                     type='color',
                     name='spiral_color',
-                    value="#99E0FA")
+                    value="#99E0FA",
+                    style={'background-color':'#E15953'})
     
              ),
                     hx_post='/update_spiral',
@@ -196,13 +200,14 @@ def get_spiral_page():
                 "#f1f5ee"
             ),id='view')
         ),
-    style={
-        'padding':'20px',
-        'background-color':'#000000',
-        'min-height':'100vh',
-        'color':'#ffffff',
-        'flex':'1',
-        'paddinng':'20px'
+            style={'padding':'20px',
+                'background-image':'url("/static/bg2.jpeg")',
+                'background-size':'100% 100%',
+                'background-position':'center',
+                'background-repeat':'no-repeat',
+                'min-height':"100vh",
+                'color':'#ffffff',
+                'flex':'1',
     }
 )
         
@@ -292,7 +297,8 @@ def get_void_page():
                       name='void_line_segm',
                       max=2000,
                       min=100,
-                      value=1200,)
+                      value=1200,
+                      style={'background-color':'#E15953'})
                       ),
                       
             Div(
@@ -303,7 +309,8 @@ def get_void_page():
                     max=5,
                     min=0,
                     step=0.01,
-                    value=0.5)
+                    value=0.5,
+                    style={'background-color':'#E15953'})
             ),
             Div(
                 P('Radius_diffrence'),
@@ -314,14 +321,16 @@ def get_void_page():
                     max=8,
                     min=0,
                     step=0.01,
-                    value=0.1)
+                    value=0.1,
+                    style={'background-color':'#E15953'})
              ),
             Div(
                 P('Line Color'),
                 Input(
                     type='color',
                     name='void_color',
-                    value="#99E0FA")
+                    value="#99E0FA",
+                    style={'background-color':'#E15953'})
     
              ),
                     hx_post='/update_void',
@@ -339,14 +348,13 @@ def get_void_page():
                 "#f1f5ee"
             ),id='view2')
         ),
-    style={
-        'padding':'20px',
-        'background-color':'#000000',
-        'min-height':'100vh',
-        'color':'#ffffff',
-        'flex':'1',
-        'paddinng':'20px'
-    }
+            style={'padding':'20px',
+                'background-image':'url("/static/bg5.jpg")',
+                'background-size':'100% 100%',
+                'background-position':'center',
+                'background-repeat':'no-repeat',
+                'min-height':'#E15953',
+                'flex':'1'}
 )
     return Div(
         main_sidebar('art_page'),
@@ -423,7 +431,8 @@ def get_starburst_page():
                       name='star_rays',
                       max=3000,
                       min=1,
-                      value=100,)
+                      value=100,
+                      style={'background-color':'#E15953'})
                       ),
             Div(
                 Label('Length of rays'),
@@ -431,7 +440,8 @@ def get_starburst_page():
                       name='ray_length',
                       max=2000,
                       min=10,
-                      value=1200,)
+                      value=1200,
+                      style={'background-color':'#E15953'})
                       ),
             Div(
                 Label('color of rays'),
@@ -439,7 +449,8 @@ def get_starburst_page():
                 Input(
                     type='color',
                     name='star_color',
-                    value='#5DA752')),
+                    value='#5DA752'),
+                    style={'background-color':'#E15953'}),
                 
             hx_post='/update_starburst',
             hx_trigger='change',
@@ -461,11 +472,13 @@ def get_starburst_page():
                 )
             ),
             style={'padding':'20px',
-                'background-color':"#2D9CBD",
+                'background-image':'url("/static/bg3.webp")',
+                'background-size':'100% 100%',
+                'background-position':'center',
+                'background-repeat':'no-repeat',
                 'min-height':"100vh",
                 'color':'#ffffff',
-                'flex':'1',
-                'padding':'20px'}             
+                'flex':'1',}             
     )
     
     
@@ -506,7 +519,7 @@ def create_blue_enigma(step,sin_frequency,cos_frequency,sin_bending,cos_bending)
 
         next_x=x+math.cos(angle)*step
         next_y=y+math.sin(angle)*step
-
+        
         draw.line((x,y,next_x,next_y),fill='#FFFFFF',width=1)##50D2FF
 
     buffer=BytesIO()
@@ -545,7 +558,8 @@ def get_blue_enigma():
                   max=8000,
                   min=10,
                   value=15,
-                  step=5)
+                  step=5,
+                  style={'background-color':'#E15953'})
         ),
         Div(
             Label('Sin frequency'),
@@ -554,7 +568,8 @@ def get_blue_enigma():
                   min=0.001,
                   max=10,
                   step=0.001,
-                  value=0.15)
+                  value=0.15,
+                  style={'background-color':'#E15953'})
 
         ),
         Div(
@@ -564,7 +579,8 @@ def get_blue_enigma():
                   min=0.001,
                   max=10,
                   step=0.001,
-                  value=0.15)
+                  value=0.15,
+                  style={'background-color':'#E15953'})
         ),
         Div(
             Label('Bending point of Sin'),
@@ -573,7 +589,8 @@ def get_blue_enigma():
                   min=0.001,
                   max=5,
                   step=0.0005,
-                  value=0.03)
+                  value=0.03,
+                  style={'background-color':'#E15953'})
         ),
         Div(
             Label('Bending point of cosine'),
@@ -582,7 +599,9 @@ def get_blue_enigma():
                   min=0.001,
                   max=5,
                   step=0.0005,
-                  value=0.03)
+                  value=0.03,
+                  style={'background-color':'#E15953',
+                         "color":'#E15953'})
         ),
         hx_post='/update_blue_enigma',
         hx_trigger='change',
@@ -602,11 +621,14 @@ def get_blue_enigma():
         ),
         
             style={'padding':'20px',
-                'background-color':"#2D9CBD",
+                'background-image':'url("/static/bg4.webp")',
+                'background-size':'100% 100%',
+                'background-position':'contain',
+                'background-repeat':'no-repeat',
                 'min-height':"100vh",
                 'color':'#ffffff',
                 'flex':'1',
-                'padding':'20px'})
+                })
     return Div(
         main_sidebar('art_page'),
         m_page,
@@ -625,7 +647,7 @@ def blue_enigma_view(step,sin_frequency,cos_frequency,sin_bending,cos_bending):
              'width':'500px',
              'max-width':'100%',
              'height':'auto',
-             'border':'1px solid #555'}
+             'border':'5px solid #555'}
     )
 
 @rt('/')
@@ -643,7 +665,10 @@ def get_home_page():
 @rt('/settings')
 def get_settings_page():
     m_page=Div(
-        H1('Settings'),
+        H1('About',
+           style={
+               
+           }),
     )
     
     return Div(
@@ -667,5 +692,6 @@ def get_art_page():
                 style={'display':'flex',
                       'min-height':'100vh'}
                )
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 serve()
