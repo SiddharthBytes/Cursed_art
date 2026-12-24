@@ -11,8 +11,9 @@ import base64
 
 
 
+
 #lets start by defining the app and the router
-app,rt=fast_app()
+app,rt=fast_app(live=True)
 
 
 
@@ -22,17 +23,18 @@ def main_sidebar(current_page):
     return Div(
         H3('NAVIGATION'),
         Label(A('Home',href='/',
-                style={'color':'#e20202' if 'home_page'==current_page else '#62A9F8',
-                       'text-decoration':'none'})),
+                style={'color':'#e20202' if 'home_page'==current_page else '#62A9F8'},
+                       )),
               
         Label(A('Art',href='/art_page',
-              style={'color':'#e20202' if 'art_page'==current_page else '#62A9F8',
-                     'text-decoration':'none'})),
+              style={'color':'#e20202' if 'art_page'==current_page else '#62A9F8'
+                     })),
 
     
         Label(A('About',href='/settings',
-                      style={'color':'#e20202' if 'settings'==current_page else '#62A9F8',
-                             'text-decoration':'none'})),
+                      style={'color':'#e20202' if 'settings'==current_page else '#62A9F8'
+                             })),
+       
         style={
             'width': '200px',
             'min-height': '100vh',
@@ -49,21 +51,21 @@ def art_sidebar(current_page):
         H3('Art_Choice'),
         
         
-        Label(A('Spiral',href='/spiral',
+        Label(A('Spiral',href='/art_page/spiral',
                 style={'color':'#e20202' if 'spiral'==current_page else '#62A9F8',
                        'text-decoration':'none'})),
         
         
-        Label(A('Void',href='/void',
+        Label(A('Void',href='/art_page/void',
                 style={'color':'#e20202' if 'void'==current_page else '#62A9F8',
                        'text-decoration':'none'})),
         
-        Label(A('Starburst',href='/starburst',
+        Label(A('Starburst',href='/art_page/starburst',
                 style={'color':'#e20202' if 'starburst'==current_page else '#62A9F8',
                        'text-decoration':'none'})),
         
         
-        Label(A('Blue_Engima',href='/blue_enigma',
+        Label(A('Blue_Engima',href='/art_page/blue_enigma',
                 style={'color':'#e20202' if 'blue_enigma'==current_page else '#62A9F8',
                        'text-decoration':'none'})),
 
@@ -124,7 +126,7 @@ def spiral_view(line_segm,angle_diffrence,radius_diffrence,color):
     )
 #since our inputs are being returned as fasthtml elements we need to convert them to something our Pillow accepts
 
-@rt('/update_spiral')
+@rt('/art_page/update_spiral')
 async def update_spiral(request):
     data=await request.form()
 
@@ -137,7 +139,7 @@ async def update_spiral(request):
 
     return image
 
-@rt('/spiral')
+@rt('/art_page/spiral')
 def get_spiral_page():
     m_page=Div(
         H1('Spiral'),
@@ -185,7 +187,7 @@ def get_spiral_page():
                     style={'background-color':'#87216E9B'})
     
              ),
-                    hx_post='/update_spiral',
+                    hx_post='/art_page/update_spiral',
                     hx_trigger='input',
                     hx_target='#view',
                     hx_swap='innerHTML'
@@ -254,7 +256,7 @@ def create_void(line_segm,angle_diffrence,radius_diffrence,color):
 
     return image_data
 
-@rt('/update_void')
+@rt('/art_page/update_void')
 async def update_void(request):
     data=await request.form()
 
@@ -284,11 +286,11 @@ def void_view(line_segm,angle_diffrence,radius_diffrence,color):
 
 
 
-@rt('/void')
+@rt('/art_page/void')
 def get_void_page():
 
     m_page=Div(
-        H1('Spiral'),
+        H1('Void'),
         Form(
             Div(
                 Label('Line segments'),
@@ -333,7 +335,7 @@ def get_void_page():
                     style={'background-color':"#C6182778"})
     
              ),
-                    hx_post='/update_void',
+                    hx_post='/art_page/update_void',
                     hx_trigger='input',
                     hx_target='#view2',
                     hx_swap='innerHTML'
@@ -396,7 +398,7 @@ def create_starburst(rays,color,length):
 
     return image_data
 
-@rt('/update_starburst')
+@rt('/art_page/update_starburst')
 async def update_starburst(request):
     data= await request.form()
 
@@ -421,7 +423,7 @@ def starburst_view(rays,color,length):
         
 
 
-@rt('/starburst')
+@rt('/art_page/starburst')
 def get_starburst_page():
     m_page=Div(
         Form(
@@ -452,7 +454,7 @@ def get_starburst_page():
                     value='#5DA752'),
                     style={'background-color':"#32A49C68"}),
                 
-            hx_post='/update_starburst',
+            hx_post='/art_page/update_starburst',
             hx_trigger='input',
             hx_swap='innerHTML',
             hx_target='#view3'
@@ -529,7 +531,7 @@ def create_blue_enigma(step,sin_frequency,cos_frequency,sin_bending,cos_bending)
 
     return image_data
 
-@rt('/update_blue_enigma')
+@rt('/art_page/update_blue_enigma')
 async def update_blue_enigma(request):
     data= await request.form()
     step=int(data['blue_steps'])
@@ -547,7 +549,7 @@ async def update_blue_enigma(request):
 
 
     
-@rt('/blue_enigma')
+@rt('/art_page/blue_enigma')
 def get_blue_enigma():
     m_page=Div(
         Form(
@@ -603,7 +605,7 @@ def get_blue_enigma():
                   style={'background-color':"#4444C25F",
                          "color":'#E15953'})
         ),
-        hx_post='/update_blue_enigma',
+        hx_post='/art_page/update_blue_enigma',
         hx_trigger='input',
         hx_swap='innerHTML',
         hx_target='#view4'
@@ -667,17 +669,40 @@ def get_settings_page():
     m_page=Div(
         H1('About',
            style={'color':"#12E09152"}),
-        Audio(
-            Source(src='/static/audio.mp3',type='audio/mpeg'),
-            id='bgm',
-            loop=True),
+        Div(H3("HOW IT'S CREATED"),
+            Div(H5('it is created using technologies:'),
+            Ol(
+                Li('Python'),
+                Li('FastHTML'),
+                Li('pillow'),
+                Li('math'),
+                Li('random'),
+                Li('io'),
+                Li('base64')),
+                style={'border':'5px solid #555'}),
+            Div(
+                H5('Specification of technologies'),
+                Ol(
+                    Li('Python is used as main language'),
+                    Li('FastHTML is used mainly for creating user interface',Br(),
+                    'everything you can see is made with FastHTML.it is a python library',Br(),
+                    'build on top of htmx and very inspired by HTML'),
+                    Li('pillow also known as PIL is also a python library',(Br),
+                       'this library is used to create canvas and images here'),
+                    Li('math is also a python library used for using ',Br(),
+                       'mathematical functions in python like cos,sin,tan',Br(),
+                       'here some of my image creation need cos and sin '),
+                    Li('random is a very basic python library usually used to',Br(),
+                       'generate random numbers and random decisions here some of my',Br(),
+                       'functiona need random number generation logic'),
+                    Li('io is a python library used to extract webs image sometimes links and text',Br()),
+                    Li('base64 is a python library used to decode and encode web formats',Br(),
+                       'here we have used it to encode the image created by pillow to '
+                       'something web supports ')
 
-        Input(
-            type='checkbox',
-            onchange="let m=document.getElementById('bgm');if(this.checked) m.play();else m.pause();",
-            
-        )
-    )
+                ),
+                style={'border':'5px solid #777'}
+                )))
     
     return Div(
         main_sidebar('settings'),
