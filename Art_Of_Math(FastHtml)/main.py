@@ -150,7 +150,7 @@ def get_spiral_page():
                       max=2000,
                       min=1,
                       value=1200,
-                      style={'background-color':'#E15953'})
+                      style={'background-color':'#87216E9B'})
                       ),
                       
             Div(
@@ -160,9 +160,9 @@ def get_spiral_page():
                     name='angle_diffrence',
                     max=5,
                     min=0,
-                    step=0.01,
+                    step=0.001,
                     value=0.5,
-                    style={'background-color':'#E15953'})
+                    style={'background-color':'#87216E9B'})
             ),
             Div(
                 P('Radius_diffrence'),
@@ -172,9 +172,9 @@ def get_spiral_page():
                     name='radius_diffrence',
                     max=8,
                     min=0,
-                    step=0.01,
+                    step=0.001,
                     value=0.1,
-                    style={'background-color':'#E15953'})
+                    style={'background-color':'#87216E9B'})
              ),
             Div(
                 P('Line Color'),
@@ -182,11 +182,11 @@ def get_spiral_page():
                     type='color',
                     name='spiral_color',
                     value="#99E0FA",
-                    style={'background-color':'#E15953'})
+                    style={'background-color':'#87216E9B'})
     
              ),
                     hx_post='/update_spiral',
-                    hx_trigger='change',
+                    hx_trigger='input',
                     hx_target='#view',
                     hx_swap='innerHTML'
                     ),
@@ -202,7 +202,7 @@ def get_spiral_page():
         ),
             style={'padding':'20px',
                 'background-image':'url("/static/bg2.jpeg")',
-                'background-size':'100% 100%',
+                'background-size':'cover',
                 'background-position':'center',
                 'background-repeat':'no-repeat',
                 'min-height':"100vh",
@@ -298,7 +298,7 @@ def get_void_page():
                       max=2000,
                       min=100,
                       value=1200,
-                      style={'background-color':'#E15953'})
+                      style={'background-color':"#99424978"})
                       ),
                       
             Div(
@@ -310,7 +310,7 @@ def get_void_page():
                     min=0,
                     step=0.01,
                     value=0.5,
-                    style={'background-color':'#E15953'})
+                    style={'background-color':"#99424978"})
             ),
             Div(
                 P('Radius_diffrence'),
@@ -322,7 +322,7 @@ def get_void_page():
                     min=0,
                     step=0.01,
                     value=0.1,
-                    style={'background-color':'#E15953'})
+                    style={'background-color':"#99424978"})
              ),
             Div(
                 P('Line Color'),
@@ -330,11 +330,11 @@ def get_void_page():
                     type='color',
                     name='void_color',
                     value="#99E0FA",
-                    style={'background-color':'#E15953'})
+                    style={'background-color':"#C6182778"})
     
              ),
                     hx_post='/update_void',
-                    hx_trigger='change',
+                    hx_trigger='input',
                     hx_target='#view2',
                     hx_swap='innerHTML'
                     ),
@@ -432,7 +432,7 @@ def get_starburst_page():
                       max=3000,
                       min=1,
                       value=100,
-                      style={'background-color':'#E15953'})
+                      style={'background-color':"#1FE3D668"})
                       ),
             Div(
                 Label('Length of rays'),
@@ -441,7 +441,7 @@ def get_starburst_page():
                       max=2000,
                       min=10,
                       value=1200,
-                      style={'background-color':'#E15953'})
+                      style={'background-color':"#1FE3D668"})
                       ),
             Div(
                 Label('color of rays'),
@@ -450,10 +450,10 @@ def get_starburst_page():
                     type='color',
                     name='star_color',
                     value='#5DA752'),
-                    style={'background-color':'#E15953'}),
+                    style={'background-color':"#32A49C68"}),
                 
             hx_post='/update_starburst',
-            hx_trigger='change',
+            hx_trigger='input',
             hx_swap='innerHTML',
             hx_target='#view3'
 
@@ -559,7 +559,7 @@ def get_blue_enigma():
                   min=10,
                   value=15,
                   step=5,
-                  style={'background-color':'#E15953'})
+                  style={'background-color':"#78CE3266"})
         ),
         Div(
             Label('Sin frequency'),
@@ -569,7 +569,7 @@ def get_blue_enigma():
                   max=10,
                   step=0.001,
                   value=0.15,
-                  style={'background-color':'#E15953'})
+                  style={'background-color':"#4444C25F"})
 
         ),
         Div(
@@ -580,7 +580,7 @@ def get_blue_enigma():
                   max=10,
                   step=0.001,
                   value=0.15,
-                  style={'background-color':'#E15953'})
+                  style={'background-color':"#4444C25F"})
         ),
         Div(
             Label('Bending point of Sin'),
@@ -590,7 +590,7 @@ def get_blue_enigma():
                   max=5,
                   step=0.0005,
                   value=0.03,
-                  style={'background-color':'#E15953'})
+                  style={'background-color':"#4444C25F"})
         ),
         Div(
             Label('Bending point of cosine'),
@@ -600,11 +600,11 @@ def get_blue_enigma():
                   max=5,
                   step=0.0005,
                   value=0.03,
-                  style={'background-color':'#E15953',
+                  style={'background-color':"#4444C25F",
                          "color":'#E15953'})
         ),
         hx_post='/update_blue_enigma',
-        hx_trigger='change',
+        hx_trigger='input',
         hx_swap='innerHTML',
         hx_target='#view4'
 
@@ -666,9 +666,17 @@ def get_home_page():
 def get_settings_page():
     m_page=Div(
         H1('About',
-           style={
-               
-           }),
+           style={'color':"#12E09152"}),
+        Audio(
+            Source(src='/static/audio.mp3',type='audio/mpeg'),
+            id='bgm',
+            loop=True),
+
+        Input(
+            type='checkbox',
+            onchange="let m=document.getElementById('bgm');if(this.checked) m.play();else m.pause();",
+            
+        )
     )
     
     return Div(
@@ -692,6 +700,8 @@ def get_art_page():
                 style={'display':'flex',
                       'min-height':'100vh'}
                )
+
+
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 serve()
