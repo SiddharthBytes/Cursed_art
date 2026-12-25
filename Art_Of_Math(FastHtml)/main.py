@@ -40,7 +40,7 @@ def main_sidebar(current_page):
             'min-height': '100vh',
             'padding': '20px',
             'color': '#ffffff',
-            'background-color': "#2e2eb0",
+            'background-color': "#131353",
             })
 
 
@@ -74,7 +74,7 @@ def art_sidebar(current_page):
                 'min-height': '100vh',
                 'padding': '20px',
                 'color': '#ffffff',
-                'background-color': "#2e2eb0"})
+                'background-color': "#131353"})
         
 
 def create_spiral(line_segm,angle_diffrence,radius_diffrence,color):
@@ -355,7 +355,7 @@ def get_void_page():
                 'background-size':'100% 100%',
                 'background-position':'center',
                 'background-repeat':'no-repeat',
-                'min-height':'#E15953',
+                'min-height':'100vh',
                 'flex':'1'}
 )
     return Div(
@@ -625,7 +625,7 @@ def get_blue_enigma():
             style={'padding':'20px',
                 'background-image':'url("/static/bg4.webp")',
                 'background-size':'100% 100%',
-                'background-position':'contain',
+                'background-position':'center',
                 'background-repeat':'no-repeat',
                 'min-height':"100vh",
                 'color':'#ffffff',
@@ -692,7 +692,17 @@ def get_home_page():
                 
                 style={'font-size':'35px',
                        'font-family':'Gabriola',
-                       'color':"#D3F5FFC7"}))
+                       'color':"#D3F5FFC7"}),
+            style={'padding':'20px',
+                'background-image':'url("/static/bg8.jpg")',
+                'background-size':'100% 100%',
+                'background-position':'center',
+                'background-repeat':'no-repeat',
+                'min-height':"100vh",
+                'color':'#ffffff',
+                'flex':'1',
+                })                      
+                       
     
     return  Div(
         main_sidebar('home_page'),
@@ -715,7 +725,8 @@ def get_settings_page():
                 Li('math'),
                 Li('random'),
                 Li('io'),
-                Li('base64')),
+                Li('base64'),
+                style={'background-color':'rgba(18,224,218,0.25)'}),
                 style={'border':'5px solid #555'}),
             Div(
                 H5('Specification of technologies'),
@@ -741,7 +752,17 @@ def get_settings_page():
                 ),
                 style={'font-size':'25px',
                     'border':'5px solid #777'}
-                )))
+                )),
+            style={'padding':'20px',
+                'background-image':'url("/static/bg6.jpg")',
+                'background-size':'100% 100%',
+                'background-position':'center',
+                'background-repeat':'no-repeat',
+                'min-height':"100vh",
+                'color':'#ffffff',
+                'flex':'1',
+                })
+                
     
     return Div(
         main_sidebar('settings'),
@@ -780,8 +801,15 @@ def get_art_page():
                        'font-family':'Gabriola',
                        'color':"#D3F5FFC7"}),
 
-                style={'flex': '1',
-                'padding': '20px'}),
+            style={'padding':'20px',
+                'background-image':'url("/static/bg7.webp")',
+                'background-size':'100% 100%',
+                'background-position':'center',
+                'background-repeat':'no-repeat',
+                'min-height':"100vh",
+                'color':'#ffffff',
+                'flex':'1',
+                })
   
     return Div(main_sidebar('art_page'),
                mpage,
