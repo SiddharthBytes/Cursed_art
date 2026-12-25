@@ -40,7 +40,7 @@ def main_sidebar(current_page):
             'min-height': '100vh',
             'padding': '20px',
             'color': '#ffffff',
-            'background-color': "#3a3a65",
+            'background-color': "#2e2eb0",
             })
 
 
@@ -74,7 +74,7 @@ def art_sidebar(current_page):
                 'min-height': '100vh',
                 'padding': '20px',
                 'color': '#ffffff',
-                'background-color': "#3a3a65"})
+                'background-color': "#2e2eb0"})
         
 
 def create_spiral(line_segm,angle_diffrence,radius_diffrence,color):
@@ -655,11 +655,48 @@ def blue_enigma_view(step,sin_frequency,cos_frequency,sin_bending,cos_bending):
 @rt('/')
 
 def get_home_page():
+#Gabriola
+
     
+    mpage=Div(H1('ILLUISION_MASTER'),
+              P('Before saying anything first of all I ',Span('TOBYAIK',style={'background-color':"#12F4D637",'font-family':'Monotype Corsiva,cursive'}),' welcome you to',Span(Strong('ILLUSION MASTER',style={'color':"#F06277",'font-family':'Segoe Script,cursive'})),Br(),
+                'Previously known as the Cursed_Art So the reason the name changed is it can take input and show',Br() ,'output in almost an instant that gives us something illusion patterns that feels like changing and',Br(),'Somewhat spinning',Br(),
+                
+                H2('QUICK START',style={'color':"#ABEF6B",'text-decoration': 'underline'}),Br(),
+                
+                style={'font-size':'35px',
+                       'font-family':'Gabriola'}),
+              P(Li('Please take a look at leftside you will see a NAVIGATION panel that can be used for navigation ',Br(),
+                'between pages.',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+                
+                Li('IF you Chose Art From that sidebar you will be able to see a sidebar on the right of the page you',Br(),'you can find further instrunction on that page clicking ',A('here',href='/art_page'),' will take you there',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+                Li('In the sidebar the link with red text is the page you are currently on',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+                Li('In The about page you can find how it is made to see that click ',A('here',href='/settings'),
+                Li('~best regards from TOBYAIK',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7",
+                       'display':'flex'}),
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+                
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}))
     
     return  Div(
         main_sidebar('home_page'),
-        H1('Spirit_home'),
+        mpage,
         
         style={
             'display': 'flex'})
@@ -689,6 +726,7 @@ def get_settings_page():
                     'build on top of htmx and very inspired by HTML'),
                     Li('pillow also known as PIL is also a python library',(Br),
                        'this library is used to create canvas and images here'),
+                       
                     Li('math is also a python library used for using ',Br(),
                        'mathematical functions in python like cos,sin,tan',Br(),
                        'here some of my image creation need cos and sin '),
@@ -701,7 +739,8 @@ def get_settings_page():
                        'something web supports ')
 
                 ),
-                style={'border':'5px solid #777'}
+                style={'font-size':'25px',
+                    'border':'5px solid #777'}
                 )))
     
     return Div(
@@ -713,13 +752,39 @@ def get_settings_page():
 
 @rt('/art_page')
 def get_art_page():
+
+    mpage=Div(H1('Art Of Math'),
+
+            Li('So the blue text you can see on right side under Art_Choice works like links that are used for navigation',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+            Li('Spiral can generate spiral like structure if you give constant input you will be able to perceive a spining illuision',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+            Li('Void is also like spiral but it alters the value of angle diffrence and radius diffrence and also contant input can make it a illiusion',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+            Li('StarBurst is a pattern that draws line from center to edges in circle shape increasing gap between lines ',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+            Li('Blue_engima i dont even have slightest idea how to define it i dont have words just check it out it can generate strange patterns',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+            Li('All of art can work with constant input.like to get a illusion like structure choose a input to give value and press(hold it still) the up and down or left and right arrows ',
+                style={'font-size':'35px',
+                       'font-family':'Gabriola',
+                       'color':"#D3F5FFC7"}),
+
+                style={'flex': '1',
+                'padding': '20px'}),
   
     return Div(main_sidebar('art_page'),
-               
-               Div(H1('Art Of Math'),
-                   style={'flex': '1',
-                          'padding': '20px'}),
-               
+               mpage,
                art_sidebar('art_page'),
                 
                 style={'display':'flex',
