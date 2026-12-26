@@ -1,5 +1,9 @@
 
 from fasthtml.common import *
+
+
+import os
+from pathlib import Path
 from PIL import Image,ImageDraw
 import math
 import random
@@ -9,11 +13,12 @@ import random
 from io import BytesIO
 import base64
 
+BASE_DIR=Path(__file__).parent
 
-
+app, rt= fast_app(static_path=BASE_DIR,
+                  secret_key=os.getenv("SESSION_SECRET", "local-dev-only"),)
 
 #lets start by defining the app and the router
-app,rt=fast_app(live=True)
 
 
 
@@ -819,7 +824,5 @@ def get_art_page():
                       'min-height':'100vh'}
                )
 
-
-app.mount("/static", StaticFiles(directory="static"), name="static")
 
 serve()
