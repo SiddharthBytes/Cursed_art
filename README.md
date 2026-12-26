@@ -57,11 +57,46 @@ http://localhost:5001/
 ```
 opeing this in brower make it very live instant input and output but [going here](illusion-art-master.vercel.app) dont make it that live really its not instant input and output  as it in local host
 ## Kind Request
-so i kindly request you to load the files in [Art_Of_Math(FastHTML))](https://github.com/SiddharthBytes/Cursed_art/tree/main/Art_Of_Math(FastHtml)) download all files and dependensies from requirements.txt or if you dont want to load just copy paste the main.py you will still be able to perceive the real app as i intenened pure instant output generated from continious input thats how it becomes the true *illusion master*
+so i kindly request you to load the files in [Art_Of_Math(FastHTML))](https://github.com/SiddharthBytes/Cursed_art/tree/main/Art_Of_Math(FastHtml)) download all files and dependensies from requirements.txt or if you dont want to load just copy paste the main.py you will still be able to perceive the real app as i intenened pure instant output generated from continious input thats how it becomes the true ***illusion master***
+
+## project Structure
 ```
 Art_Of_Math(FastHTML)
 │
 │
+│------main.py
+│
+│---requirements.txt
+│
+│---pyproject.toml
+│
+│----static/
+│          │
+│          │----background images
+```
 
+## USES OF AI
+1.i have used ai in deploying because i was facing a error
+2.i also used a little ai in code fixing and debbuging when i was facing errors and even if i faced errors i usually solved them by my own strenght even if it takes a hour yes but even if after trying every approach i can think of the error is not solved in that case i use ai 
 
+the parts i usec is listed below
+
+```python
+
+BASE_DIR=Path(__file__).parent
+
+app, rt= fast_app(static_path=BASE_DIR,
+                  secret_key=os.getenv("SESSION_SECRET", "local-dev-only"),)
+app=app
+
+```
+it was important for deployment 
+
+### Note
+since FastHTML is preety new it lacks tutorial i have learned FastHTML from a mix of AI and docs but maybe because of that my FastHTML code may feel like ai but i dont think it will still because i have written it myself
+
+## Conclusion
+so happy exploring please pay special attention to my Kind Request as listed above 
+```
+                                                                                        BestRegards - from Tobyaik                                                                                                  
 ```
