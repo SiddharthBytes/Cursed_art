@@ -96,7 +96,7 @@ it was important for deployment
 since FastHTML is preety new it lacks tutorial i have learned FastHTML from a mix of AI and docs but maybe because of that my FastHTML code may feel like ai but i dont think it will still because i have written it myself
 
 ## Conclusion
-so happy exploring please pay special attention to my Kind Request as listed above 
+so happy exploring please pay special attention to my Kind Request as listed above i promise you will be mind blown
 ```
                                                                             BestRegards - from Tobyaik                                                                                                  
 ```
