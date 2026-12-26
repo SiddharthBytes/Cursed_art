@@ -17,7 +17,7 @@ BASE_DIR=Path(__file__).parent
 
 app, rt= fast_app(static_path=BASE_DIR,
                   secret_key=os.getenv("SESSION_SECRET", "local-dev-only"),)
-
+app=app
 #lets start by defining the app and the router
 
 
