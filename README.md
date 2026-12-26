@@ -98,5 +98,7 @@ since FastHTML is preety new it lacks tutorial i have learned FastHTML from a mi
 ## Conclusion
 so happy exploring please pay special attention to my Kind Request as listed above 
 ```
-                                                                                        BestRegards - from Tobyaik                                                                                                  
+                                                                            BestRegards - from Tobyaik                                                                                                  
 ```
+[streamlit demo(V1)]()
+[vercel demo(V2)](illusion-art-master.vercel.app)
